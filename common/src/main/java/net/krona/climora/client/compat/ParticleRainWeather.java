@@ -3,6 +3,7 @@ package net.krona.climora.client.compat;
 import net.krona.climora.client.ClientWeather;
 import net.krona.climora.climate.AtmosphereModel;
 import net.krona.climora.weather.LocalWeather;
+import net.krona.climora.weather.Wind;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
@@ -10,6 +11,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3f;
 import pigcart.particlerain.ParticleSpawner;
 import pigcart.particlerain.config.ParticleData;
 
@@ -37,6 +39,13 @@ public final class ParticleRainWeather {
     private static long nearTick = Long.MIN_VALUE;
     private static boolean near;
     private static boolean rainingHere;
+    /**
+     * Particle Rain adds its wind to a particle's velocity every tick: about 0.06 blocks per tick at most by
+     * default. A tenth of the wind's velocity per tick gives as much in a fresh breeze and more in a gale.
+     */
+    private static final float PARTICLE_RAIN_WIND_SCALE = 0.1F;
+    private static long windTick = Long.MIN_VALUE;
+    private static final Vector3f cachedWind = new Vector3f();
 
     private ParticleRainWeather() {
     }
@@ -119,6 +128,30 @@ public final class ParticleRainWeather {
             case SLEET -> accepted.contains(Biome.Precipitation.SNOW) ? Biome.Precipitation.SNOW : Biome.Precipitation.RAIN;
             default -> Biome.Precipitation.RAIN;
         };
+    }
+
+    /**
+     * The wind for Particle Rain's particles: the wind at the camera, as velocity per tick scaled to the
+     * size of Particle Rain's own wind, which it then weighs per kind of particle (snow less than rain).
+     * Once per tick for all particles: they are within a few dozen blocks, where the wind barely changes.
+     */
+    public static Vector3f wind(Vector3f original) {
+        if (!active()) {
+            return original;
+        }
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level == null) {
+            return original;
+        }
+        long tick = level.getGameTime();
+        if (tick != windTick) {
+            windTick = tick;
+            Vec3 camera = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
+            Vec3 wind = Wind.inTheOpen(level, camera.x, camera.y, camera.z)
+                    .scale(Wind.BLOCKS_PER_TICK_PER_MPS * PARTICLE_RAIN_WIND_SCALE);
+            cachedWind.set((float) wind.x, 0.0F, (float) wind.z);
+        }
+        return new Vector3f(cachedWind);
     }
 
     /** Is anything falling within reach of the camera? Asked for every spawn attempt, so once per tick. */

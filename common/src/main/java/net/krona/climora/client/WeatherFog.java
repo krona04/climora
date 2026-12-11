@@ -17,8 +17,8 @@ import net.minecraft.world.phys.Vec3;
  * closer: effects like blindness keep winning.
  */
 public final class WeatherFog {
-    /** How far you see in full radiation fog, blocks. */
-    private static final float FOG_VISIBILITY = 20.0F;
+    /** How far you see in full radiation fog, blocks: the trees across a pond are grey shapes, not gone. */
+    private static final float FOG_VISIBILITY = 48.0F;
     /** How far you see in the heaviest downpour and the heaviest snowfall, blocks. */
     private static final float DOWNPOUR_VISIBILITY = 56.0F;
     private static final float SNOWFALL_VISIBILITY = 24.0F;
@@ -47,14 +47,28 @@ public final class WeatherFog {
             // The sky washes out too, just a little behind the ground.
             target *= 1.5F;
         }
-        float newEnd = Math.min(end, Mth.lerp(density.strength, end, target));
-        float newStart = Math.min(start, Mth.lerp(density.strength, start, newEnd * 0.05F));
+        // Fog thins the view by a factor, not by a number of blocks: halfway fog already hides most of a normal
+        // view distance, as it does with the shader pack. A straight line from the view distance to the target
+        // left a fog of 0.5 still clear for a hundred blocks and more.
+        float newEnd = Math.min(end, end * (float) Math.pow(target / end, density.strength));
+        // The fog starts close in front of you, in proportion to how far it ends.
+        float newStart = Math.min(start, newEnd * Mth.lerp(density.strength, start / end, 0.05F));
         RenderSystem.setShaderFogStart(Math.min(newStart, newEnd));
         RenderSystem.setShaderFogEnd(newEnd);
         if (density.strength > 0.3F && mode == FogRenderer.FogMode.FOG_TERRAIN) {
             // A dense fog closes in from every side, not only at the edge of the view.
             RenderSystem.setShaderFogShape(FogShape.SPHERE);
         }
+    }
+
+    /**
+     * How much the sun, moon and stars are hidden by radiation fog, 0..1: they are drawn over the fogged sky,
+     * so a thick fog would otherwise still show a sharp sun.
+     */
+    public static float hidesSky(Camera camera) {
+        Density density = density(camera);
+        // Even a full fog lets a pale disc of the sun through.
+        return density == null || camera.getFluidInCamera() != FogType.NONE ? 0.0F : density.radiationFog * 0.8F;
     }
 
     /**
@@ -67,7 +81,7 @@ public final class WeatherFog {
             return new float[]{red, green, blue};
         }
         float grey = 0.3F * red + 0.59F * green + 0.11F * blue;
-        float blend = density.radiationFog * 0.75F;
+        float blend = density.radiationFog * 0.9F;
         return new float[]{Mth.lerp(blend, red, grey), Mth.lerp(blend, green, grey), Mth.lerp(blend, blue, grey * 1.02F)};
     }
 

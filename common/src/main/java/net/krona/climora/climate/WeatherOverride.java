@@ -33,7 +33,13 @@ public record WeatherOverride(Mode mode, int centerCellX, int centerCellZ, int r
          */
         FREEZING_RAIN(1.0F, 1.0F, 0.6F, 0.0F, 1.02F, 6.0F, 1.0F),
         /** A thunderstorm with hail at full strength wherever the ground air is above freezing. */
-        HAIL(1.0F, 1.0F, 1.0F, 1.0F, 1.02F, Float.NaN, 1.0F, true);
+        HAIL(1.0F, 1.0F, 1.0F, 1.0F, 1.02F, Float.NaN, 1.0F, true, 0.0F),
+        /**
+         * A dry, strong wind: at least a near gale (Beaufort 7), along the drift of the weather systems, under a
+         * broken sky. For
+         * seeing what the wind does to arrows, boats, elytra and fire without rain putting the fire out.
+         */
+        WIND(0.2F, 0.4F, 0.0F, 0.0F, 0.6F, Float.NaN, 2.0F, false, 15.0F);
 
         public final float lift;
         public final float cloudCover;
@@ -49,15 +55,18 @@ public record WeatherOverride(Mode mode, int centerCellX, int centerCellZ, int r
         public final float windScale;
         /** Hail falls at full strength instead of when the storm would make it. */
         public final boolean forcesHail;
+        /** The wind blows at least this hard, m/s, along the drift of the weather systems; 0 leaves it to the simulation. */
+        public final float minimumWind;
 
         Mode(float lift, float cloudCover, float precipitation, float storm, float humidity, float columnWarming,
              float windScale) {
-            this(lift, cloudCover, precipitation, storm, humidity, columnWarming, windScale, false);
+            this(lift, cloudCover, precipitation, storm, humidity, columnWarming, windScale, false, 0.0F);
         }
 
         Mode(float lift, float cloudCover, float precipitation, float storm, float humidity, float columnWarming,
-             float windScale, boolean forcesHail) {
+             float windScale, boolean forcesHail, float minimumWind) {
             this.forcesHail = forcesHail;
+            this.minimumWind = minimumWind;
             this.lift = lift;
             this.cloudCover = cloudCover;
             this.precipitation = precipitation;

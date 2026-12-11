@@ -13,6 +13,7 @@ loom {
             // Automated screenshot scenario for development: ./gradlew :neoforge:runClient -PclimoraHarness=weather
             if (project.hasProperty('climoraHarness')) {
                 vmArg "-Dclimora.harness=${project.property('climoraHarness')}"
+                vmArg "-Dclimora.shots=${project.findProperty('climoraShots') ?: ''}"
             }
         }
     }

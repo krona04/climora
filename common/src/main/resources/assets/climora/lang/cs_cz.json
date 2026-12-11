@@ -4,6 +4,8 @@
   "block.climora.glaze": "Náledí",
   "block.climora.puddle": "Louže",
 
+  "subtitles.climora.ambient.wind": "Fouká vítr",
+  "subtitles.climora.ambient.wind.gust": "Kvílí vítr",
   "subtitles.climora.weather.hail": "Bubnují kroupy",
   "death.attack.climora.hail": "%1$s nepřežil(a) krupobití",
   "death.attack.climora.hail.player": "%1$s nepřežil(a) krupobití v boji s %2$s",
@@ -23,6 +25,21 @@
   "climora.weather_mode.storm": "bouřka",
   "climora.weather_mode.freezing_rain": "mrznoucí déšť",
   "climora.weather_mode.hail": "kroupy",
+  "climora.weather_mode.wind": "větrno",
+
+  "climora.beaufort.0": "bezvětří",
+  "climora.beaufort.1": "vánek",
+  "climora.beaufort.2": "větřík",
+  "climora.beaufort.3": "slabý vítr",
+  "climora.beaufort.4": "mírný vítr",
+  "climora.beaufort.5": "čerstvý vítr",
+  "climora.beaufort.6": "silný vítr",
+  "climora.beaufort.7": "prudký vítr",
+  "climora.beaufort.8": "bouřlivý vítr",
+  "climora.beaufort.9": "vichřice",
+  "climora.beaufort.10": "silná vichřice",
+  "climora.beaufort.11": "mohutná vichřice",
+  "climora.beaufort.12": "orkán",
 
   "climora.compass.n": "od S",
   "climora.compass.ne": "od SV",
@@ -38,7 +55,7 @@
   "commands.climora.off": "vypnuto",
   "commands.climora.no_simulation": "V této dimenzi neběží simulace klimatu.",
   "commands.climora.no_cells": "U %s %s %s zatím nejsou žádné povětrnostní buňky. Buňky vznikají kolem hráčů.",
-  "commands.climora.wind": "vítr %s m/s %s (Beaufort %s)",
+  "commands.climora.wind": "vítr %s m/s %s (Beaufort %s, %s)",
 
   "commands.climora.weather.set": "Počasí nastaveno na %s v okruhu %s×%s bloků kolem vás na %s s. Ukončíte ho příkazem /climora weather auto.",
   "commands.climora.weather.auto": "Zde odstraněno vynucení počasí: %s. Řízení opět přebírá simulace.",
@@ -76,7 +93,7 @@
   "commands.climora.forecast.precipitation.possible": "možná %s",
   "commands.climora.forecast.precipitation.likely": "pravděpodobně %s",
   "commands.climora.forecast.thunderstorms": "bouřky",
-  "commands.climora.forecast.note": "Tlak přesně sleduje tlakové útvary. Srážky se odhadují ze vzduchu na návětrné straně.",
+  "commands.climora.forecast.note": "Tlak přesně sleduje tlakové útvary; srážky se odhadují ze vzduchu na návětrné straně.",
 
   "commands.climora.stats.header": "Klima v %s (verze dat %s, místní počasí %s, rychlost počasí ×%s)",
   "commands.climora.stats.cells": "Buňky: uloženo %s, aktivních %s, čeká %s, ve frontě na nové vzorkování %s, zátěžový poloměr +%s",
@@ -93,5 +110,5 @@
   "climora.update.available.alpha": "Je dostupný %1$s %2$s (alfa) (máte %3$s). Kliknutím otevřete stránku ke stažení.",
   "climora.support.message": "❤ Baví vás %1$s? Podpořte vývoj a sledujte novinky na %2$s",
   "climora.support.hover": "Otevřít ko-fi.com/krona04",
-  "climora.welcome": "❤ Vítejte v %1$s! Počasí je teď místní: déšť, sníh a bouřky putují s větrem, takže sledujte mraky na obzoru. Novinky a podpora: %2$s"
+  "climora.welcome": "❤ Vítejte v %1$s! Počasí je teď místní: déšť, sníh a bouřky putují s větrem — sledujte mraky na obzoru. Novinky a podpora: %2$s"
 }

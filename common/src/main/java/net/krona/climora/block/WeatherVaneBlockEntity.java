@@ -1,12 +1,8 @@
 package net.krona.climora.block;
 
 import net.krona.climora.climate.AtmosphereModel;
-import net.krona.climora.climate.ClimateInterpolation;
-import net.krona.climora.climate.ClimateManager;
-import net.krona.climora.climate.ClimateSimulation;
 import net.krona.climora.registry.ClimoraRegistries;
-import net.krona.climora.weather.LocalWeather;
-import net.krona.climora.weather.WeatherView;
+import net.krona.climora.weather.Wind;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -16,6 +12,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 public final class WeatherVaneBlockEntity extends BlockEntity {
     private static final int SIGNAL_INTERVAL_TICKS = 20;
@@ -47,15 +44,9 @@ public final class WeatherVaneBlockEntity extends BlockEntity {
         if ((level.getGameTime() + pos.asLong()) % SIGNAL_INTERVAL_TICKS != 0 || !(level instanceof ServerLevel serverLevel)) {
             return;
         }
-        int newSignal = 0;
-        ClimateSimulation simulation = ClimateManager.get(serverLevel);
-        if (simulation != null) {
-            ClimateInterpolation.Sample sample = simulation.sample(pos.getX() + 0.5, pos.getZ() + 0.5);
-            if (sample != null) {
-                float speed = AtmosphereModel.windAtHeight(sample.windSpeed(), pos.getY() + 1 - sample.surfaceElevation());
-                newSignal = Math.round(AtmosphereModel.beaufort(speed) * 15.0F / 12.0F);
-            }
-        }
+        // The wind at the arrow: with its height, the gust of the moment, and none in a closed room.
+        float speed = Wind.speedAt(serverLevel, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5);
+        int newSignal = Math.round(AtmosphereModel.beaufort(speed) * 15.0F / 12.0F);
         if (newSignal != vane.signal) {
             vane.signal = newSignal;
             vane.setChanged();
@@ -64,9 +55,9 @@ public final class WeatherVaneBlockEntity extends BlockEntity {
     }
 
     public static void clientTick(Level level, BlockPos pos, BlockState state, WeatherVaneBlockEntity vane) {
-        WeatherView view = LocalWeather.view(level);
-        float windX = view != null ? view.windX(pos.getX() + 0.5, pos.getZ() + 0.5) : 0.0F;
-        float windZ = view != null ? view.windZ(pos.getX() + 0.5, pos.getZ() + 0.5) : 0.0F;
+        Vec3 wind = Wind.at(level, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5);
+        float windX = (float) wind.x;
+        float windZ = (float) wind.z;
         float speed = (float) Math.sqrt(windX * windX + windZ * windZ);
         RandomSource random = level.getRandom();
 
@@ -79,9 +70,9 @@ public final class WeatherVaneBlockEntity extends BlockEntity {
         if (speed > 0.1F) {
             float target = (float) Math.atan2(-windZ, -windX);
             float difference = Mth.wrapDegrees((target - vane.angle) * Mth.RAD_TO_DEG) * Mth.DEG_TO_RAD;
-            // A stronger wind pushes harder; gusts make the arrow wobble.
+            // A stronger wind pushes harder; the gusts are in the wind itself, eddies make the arrow wobble.
             float stiffness = 0.02F + Math.min(speed, 20.0F) * 0.004F;
-            vane.angularVelocity += difference * stiffness + (random.nextFloat() - 0.5F) * speed * 0.003F;
+            vane.angularVelocity += difference * stiffness + (random.nextFloat() - 0.5F) * speed * 0.0015F;
         }
         vane.angularVelocity *= 0.88F;
         vane.angle += vane.angularVelocity;

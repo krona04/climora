@@ -10,12 +10,17 @@
     "client.LevelRendererMixin",
     "compat.CustomParticleMixin",
     "compat.ParticleSpawnerMixin",
+    "compat.ParticleRainWindMixin",
     "compat.SoundRateConfigMixin"
   ],
   "mixins": [
     "LevelMixin",
     "ServerLevelMixin",
     "WeatherCommandMixin",
+    "vanilla.AbstractArrowMixin",
+    "vanilla.BoatMixin",
+    "vanilla.LivingEntityMixin",
+    "vanilla.ThrowableProjectileMixin",
     "vanilla.BeeMixin",
     "vanilla.BeePollinateGoalMixin",
     "vanilla.BeehiveBlockEntityMixin",

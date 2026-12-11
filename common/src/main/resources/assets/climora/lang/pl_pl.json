@@ -4,6 +4,8 @@
   "block.climora.glaze": "Gołoledź",
   "block.climora.puddle": "Kałuża",
 
+  "subtitles.climora.ambient.wind": "Wieje wiatr",
+  "subtitles.climora.ambient.wind.gust": "Wyje wiatr",
   "subtitles.climora.weather.hail": "Stukot gradu",
   "death.attack.climora.hail": "%1$s zginął od gradu",
   "death.attack.climora.hail.player": "%1$s zginął od gradu podczas walki z %2$s",
@@ -23,6 +25,21 @@
   "climora.weather_mode.storm": "burza",
   "climora.weather_mode.freezing_rain": "marznący deszcz",
   "climora.weather_mode.hail": "grad",
+  "climora.weather_mode.wind": "wietrznie",
+
+  "climora.beaufort.0": "cisza",
+  "climora.beaufort.1": "powiew",
+  "climora.beaufort.2": "słaby wiatr",
+  "climora.beaufort.3": "łagodny wiatr",
+  "climora.beaufort.4": "umiarkowany wiatr",
+  "climora.beaufort.5": "dość silny wiatr",
+  "climora.beaufort.6": "silny wiatr",
+  "climora.beaufort.7": "bardzo silny wiatr",
+  "climora.beaufort.8": "sztorm",
+  "climora.beaufort.9": "silny sztorm",
+  "climora.beaufort.10": "bardzo silny sztorm",
+  "climora.beaufort.11": "gwałtowny sztorm",
+  "climora.beaufort.12": "huragan",
 
   "climora.compass.n": "z północy",
   "climora.compass.ne": "z północnego wschodu",
@@ -38,7 +55,7 @@
   "commands.climora.off": "wył.",
   "commands.climora.no_simulation": "W tym wymiarze nie ma symulacji klimatu.",
   "commands.climora.no_cells": "W pobliżu %s %s %s nie ma jeszcze komórek pogody. Tworzą się wokół graczy.",
-  "commands.climora.wind": "wiatr %s m/s %s (Beaufort %s)",
+  "commands.climora.wind": "wiatr %s m/s %s (Beaufort %s, %s)",
 
   "commands.climora.weather.set": "Pogoda „%s” na obszarze %s×%s bloków wokół ciebie przez %s s. Powrót do symulacji: /climora weather auto.",
   "commands.climora.weather.auto": "Usunięto wymuszone pogody w tym miejscu: %s. Dalej pogodę prowadzi symulacja.",
@@ -76,7 +93,7 @@
   "commands.climora.forecast.precipitation.possible": "możliwy %s",
   "commands.climora.forecast.precipitation.likely": "prawdopodobny %s",
   "commands.climora.forecast.thunderstorms": "burze",
-  "commands.climora.forecast.note": "Ciśnienie podąża dokładnie za układami pogodowymi. Opady to szacunek na podstawie powietrza od strony nawietrznej.",
+  "commands.climora.forecast.note": "Ciśnienie podąża dokładnie za układami pogodowymi; opady to szacunek na podstawie powietrza od strony nawietrznej.",
 
   "commands.climora.stats.header": "Klimat %s (dane w wersji %s, lokalna pogoda %s, tempo pogody ×%s)",
   "commands.climora.stats.cells": "Komórki: %s zapisanych, %s aktywnych, %s czeka na utworzenie, %s czeka na przebudowę, promień testu +%s",
@@ -93,5 +110,5 @@
   "climora.update.available.alpha": "Dostępna jest wersja alpha %1$s: %2$s (masz %3$s). Kliknij, aby otworzyć stronę pobierania.",
   "climora.support.message": "❤ Podoba ci się %1$s? Wesprzyj rozwój i śledź nowości na %2$s",
   "climora.support.hover": "Otwórz ko-fi.com/krona04",
-  "climora.welcome": "❤ Witaj w %1$s! Pogoda jest teraz lokalna: deszcz, śnieg i burze płyną z wiatrem, więc obserwuj chmury na horyzoncie. Nowości i wsparcie: %2$s"
+  "climora.welcome": "❤ Witaj w %1$s! Pogoda jest teraz lokalna: deszcz, śnieg i burze płyną z wiatrem — obserwuj chmury na horyzoncie. Nowości i wsparcie: %2$s"
 }

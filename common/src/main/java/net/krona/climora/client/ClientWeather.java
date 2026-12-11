@@ -69,6 +69,7 @@ public final class ClientWeather implements WeatherView, SkyWeather {
     private double cloudOffsetZ;
     private float driftX;
     private float driftZ;
+    private boolean windForces = true;
     private long payloadGameTime;
 
     private float rainLevel;
@@ -125,6 +126,7 @@ public final class ClientWeather implements WeatherView, SkyWeather {
         cloudOffsetZ = payload.cloudOffsetZ();
         driftX = payload.driftX();
         driftZ = payload.driftZ();
+        windForces = payload.windForces();
         payloadGameTime = payload.gameTime();
         lastPayloadMillis = System.currentTimeMillis();
         if (!active) {
@@ -200,6 +202,11 @@ public final class ClientWeather implements WeatherView, SkyWeather {
     }
 
     @Override
+    public boolean windForces() {
+        return windForces;
+    }
+
+    @Override
     public float rainLevel(float partialTick) {
         return Mth.lerp(partialTick, previousRainLevel, rainLevel);
     }
@@ -250,6 +257,7 @@ public final class ClientWeather implements WeatherView, SkyWeather {
     }
 
     /** Terrain height the server sampled for the cells around a position, or NaN if unknown. */
+    @Override
     public float elevation(double x, double z) {
         return value(x, z, ELEVATION, Float.NaN);
     }
@@ -326,6 +334,21 @@ public final class ClientWeather implements WeatherView, SkyWeather {
         return storm(
                 Mth.clamp(x, CellPos.minBlock(originX) + half, CellPos.minBlock(originX + size - 1) + half),
                 Mth.clamp(z, CellPos.minBlock(originZ) + half, CellPos.minBlock(originZ + size - 1) + half));
+    }
+
+    /** The position itself, or the nearest one whose weather the client knows. Y is 0. */
+    Vec3 clampToKnown(double x, double z) {
+        if (size == 0) {
+            return new Vec3(x, 0.0, z);
+        }
+        double half = SimulationConstants.CELL_SIZE_BLOCKS / 2.0;
+        return new Vec3(Mth.clamp(x, CellPos.minBlock(originX) + half, CellPos.minBlock(originX + size - 1) + half), 0.0,
+                Mth.clamp(z, CellPos.minBlock(originZ) + half, CellPos.minBlock(originZ + size - 1) + half));
+    }
+
+    /** Air temperature at the terrain height of the cells around a position, °C, or NaN if unknown. */
+    float surfaceTemperature(double x, double z) {
+        return value(x, z, TEMPERATURE, Float.NaN);
     }
 
     /** How far weather systems (and clouds) have drifted, extrapolated to the given client game time. */

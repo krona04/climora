@@ -4,6 +4,8 @@
   "block.climora.glaze": "Гололёд",
   "block.climora.puddle": "Лужа",
 
+  "subtitles.climora.ambient.wind": "Дует ветер",
+  "subtitles.climora.ambient.wind.gust": "Воет ветер",
   "subtitles.climora.weather.hail": "Стучит град",
   "death.attack.climora.hail": "%1$s забит градом насмерть",
   "death.attack.climora.hail.player": "%1$s забит градом насмерть в бою с %2$s",
@@ -23,6 +25,21 @@
   "climora.weather_mode.storm": "гроза",
   "climora.weather_mode.freezing_rain": "ледяной дождь",
   "climora.weather_mode.hail": "град",
+  "climora.weather_mode.wind": "ветрено",
+
+  "climora.beaufort.0": "штиль",
+  "climora.beaufort.1": "тихий",
+  "climora.beaufort.2": "лёгкий",
+  "climora.beaufort.3": "слабый",
+  "climora.beaufort.4": "умеренный",
+  "climora.beaufort.5": "свежий",
+  "climora.beaufort.6": "сильный",
+  "climora.beaufort.7": "крепкий",
+  "climora.beaufort.8": "очень крепкий",
+  "climora.beaufort.9": "шторм",
+  "climora.beaufort.10": "сильный шторм",
+  "climora.beaufort.11": "жестокий шторм",
+  "climora.beaufort.12": "ураган",
 
   "climora.compass.n": "северный",
   "climora.compass.ne": "северо-восточный",
@@ -38,7 +55,7 @@
   "commands.climora.off": "выкл.",
   "commands.climora.no_simulation": "В этом измерении нет симуляции климата.",
   "commands.climora.no_cells": "Возле %s %s %s ещё нет погодных ячеек. Они создаются вокруг игроков.",
-  "commands.climora.wind": "ветер %s м/с, %s (Бофорт %s)",
+  "commands.climora.wind": "ветер %s м/с, %s (Бофорт %s, %s)",
 
   "commands.climora.weather.set": "Погода «%s» на %s×%s блоков вокруг вас на %s с. Вернуть симуляцию: /climora weather auto.",
   "commands.climora.weather.auto": "Снято принудительных погод здесь: %s. Дальше погоду ведёт симуляция.",
@@ -76,7 +93,7 @@
   "commands.climora.forecast.precipitation.possible": "возможен %s",
   "commands.climora.forecast.precipitation.likely": "вероятен %s",
   "commands.climora.forecast.thunderstorms": "грозы",
-  "commands.climora.forecast.note": "Давление считается точно, потому что погодные системы известны заранее. Осадки оцениваются по воздуху с наветренной стороны.",
+  "commands.climora.forecast.note": "Давление следует за погодными системами точно; осадки — оценка по воздуху с наветренной стороны.",
 
   "commands.climora.stats.header": "Климат %s (данные версии %s, локальная погода %s, скорость погоды ×%s)",
   "commands.climora.stats.cells": "Ячейки: %s сохранено, %s активно, %s ждут создания, %s ждут пересборки, стресс-радиус +%s",
@@ -93,5 +110,5 @@
   "climora.update.available.alpha": "Вышла альфа-версия %1$s %2$s (у вас %3$s). Нажмите, чтобы открыть страницу загрузки.",
   "climora.support.message": "❤ Нравится %1$s? Поддержите разработку и следите за новостями на %2$s",
   "climora.support.hover": "Открыть ko-fi.com/krona04",
-  "climora.welcome": "❤ Добро пожаловать в %1$s! Погода теперь местная: дождь, снег и грозы идут с ветром, так что следите за облаками на горизонте. Новости и поддержка: %2$s"
+  "climora.welcome": "❤ Добро пожаловать в %1$s! Погода теперь местная: дождь, снег и грозы идут с ветром — следите за облаками на горизонте. Новости и поддержка — на %2$s"
 }

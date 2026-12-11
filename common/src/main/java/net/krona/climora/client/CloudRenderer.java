@@ -35,10 +35,10 @@ import org.joml.Matrix4f;
  */
 public final class CloudRenderer {
     private static final ResourceLocation WHITE = ResourceLocation.withDefaultNamespace("textures/misc/white.png");
-    private static final float TILE = 12.0F;
+    static final float TILE = 12.0F;
     private static final int REBUILD_INTERVAL_TICKS = 20;
     /** Noise pattern changes shape over this many ticks. */
-    private static final double EVOLUTION_TICKS = 6000.0;
+    static final double EVOLUTION_TICKS = 6000.0;
 
     private static final float BASE_THICKNESS = 4.0F;
     private static final float RAIN_THICKNESS = 10.0F;

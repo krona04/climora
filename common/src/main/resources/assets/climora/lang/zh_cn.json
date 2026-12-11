@@ -4,6 +4,8 @@
   "block.climora.glaze": "雨凇",
   "block.climora.puddle": "水坑",
 
+  "subtitles.climora.ambient.wind": "风声呼呼",
+  "subtitles.climora.ambient.wind.gust": "狂风呼啸",
   "subtitles.climora.weather.hail": "冰雹噼啪作响",
   "death.attack.climora.hail": "%1$s 被冰雹砸死了",
   "death.attack.climora.hail.player": "%1$s 在与 %2$s 战斗时被冰雹砸死了",
@@ -23,6 +25,21 @@
   "climora.weather_mode.storm": "雷暴",
   "climora.weather_mode.freezing_rain": "冻雨",
   "climora.weather_mode.hail": "冰雹",
+  "climora.weather_mode.wind": "大风",
+
+  "climora.beaufort.0": "无风",
+  "climora.beaufort.1": "软风",
+  "climora.beaufort.2": "轻风",
+  "climora.beaufort.3": "微风",
+  "climora.beaufort.4": "和风",
+  "climora.beaufort.5": "清风",
+  "climora.beaufort.6": "强风",
+  "climora.beaufort.7": "疾风",
+  "climora.beaufort.8": "大风",
+  "climora.beaufort.9": "烈风",
+  "climora.beaufort.10": "狂风",
+  "climora.beaufort.11": "暴风",
+  "climora.beaufort.12": "飓风",
 
   "climora.compass.n": "北风",
   "climora.compass.ne": "东北风",
@@ -38,7 +55,7 @@
   "commands.climora.off": "关",
   "commands.climora.no_simulation": "此维度没有气候模拟。",
   "commands.climora.no_cells": "%s %s %s 附近还没有天气单元。单元会在玩家周围创建。",
-  "commands.climora.wind": "风速 %s m/s，%s（蒲福 %s 级）",
+  "commands.climora.wind": "风速 %s m/s，%s（蒲福 %s 级，%s）",
 
   "commands.climora.weather.set": "已将你周围 %2$s×%3$s 格内的天气设为%1$s，持续 %4$s 秒。使用 /climora weather auto 结束。",
   "commands.climora.weather.auto": "已移除此处的 %s 项强制天气。模拟重新接管。",
@@ -76,7 +93,7 @@
   "commands.climora.forecast.precipitation.possible": "可能有%s",
   "commands.climora.forecast.precipitation.likely": "很可能有%s",
   "commands.climora.forecast.thunderstorms": "雷暴",
-  "commands.climora.forecast.note": "气压严格跟随天气系统。降雨根据上风方向的空气估算。",
+  "commands.climora.forecast.note": "气压严格跟随天气系统；降雨根据上风方向的空气估算。",
 
   "commands.climora.stats.header": "%s 的气候（数据版本 %s，本地天气 %s，天气速度 ×%s）",
   "commands.climora.stats.cells": "单元：已存储 %s，活跃 %s，待处理 %s，待重新采样 %s，压力半径 +%s",
@@ -93,5 +110,5 @@
   "climora.update.available.alpha": "%1$s %2$s(内测版)已发布(当前版本 %3$s)。点击打开下载页面。",
   "climora.support.message": "❤ 喜欢 %1$s 吗？在 %2$s 上支持开发并关注最新消息",
   "climora.support.hover": "打开 ko-fi.com/krona04",
-  "climora.welcome": "❤ 欢迎来到 %1$s！现在天气是局地的：雨、雪和雷暴随风移动，留意地平线上的云。新闻与支持：%2$s"
+  "climora.welcome": "❤ 欢迎来到 %1$s！现在天气是局地的：雨、雪和雷暴随风移动——留意地平线上的云。新闻与支持：%2$s"
 }

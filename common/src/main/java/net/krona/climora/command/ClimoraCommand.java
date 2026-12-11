@@ -326,7 +326,9 @@ public final class ClimoraCommand {
 
     static MutableComponent describeWind(float windX, float windZ) {
         float speed = (float) Math.sqrt(windX * windX + windZ * windZ);
-        return tr("wind", number("%.1f", speed), compass(-windX, -windZ), number("%.0f", AtmosphereModel.beaufort(speed)));
+        int force = AtmosphereModel.beaufortForce(speed);
+        return tr("wind", number("%.1f", speed), compass(-windX, -windZ), force,
+                Component.translatable("climora.beaufort." + force));
     }
 
     /** Compass name of a horizontal direction, translated. North is -Z, east is +X. */

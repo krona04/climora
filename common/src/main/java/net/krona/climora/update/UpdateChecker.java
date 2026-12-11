@@ -1,6 +1,7 @@
 package net.krona.climora.update;
 
 import com.google.gson.JsonElement;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.architectury.platform.Platform;
@@ -8,7 +9,6 @@ import net.krona.climora.Climora;
 import net.krona.climora.config.ClimoraConfig;
 
 import java.net.URI;
-import java.net.URLEncoder;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
@@ -22,18 +22,19 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Looks once per launch on Modrinth for a newer file of this mod built for the running Minecraft version
+ * Looks once per launch on CurseForge for a newer file of this mod built for the running Minecraft version
  * and loader. Releases, betas and alphas all count; the type is shown to the player. The request runs on a
  * background thread and any failure (offline, blocked, project not found) is silent: the check never delays
  * or breaks the game. Turn it off with {@code checkForUpdates} in the config.
  * <p>
- * Modrinth's {@code version_number} must contain the mod's own version ({@code 0.3}, {@code 1.0.0-rc.1});
- * a Minecraft version in the same string ({@code 1.21.1-0.3}) is ignored.
+ * The file list comes from CFWidget, which mirrors CurseForge's file metadata (alphas included) without an API
+ * key. The mod's own version is read from the file name ({@code climora-fabric-1.21.1-0.3.jar}) or, failing
+ * that, its display name; the Minecraft version in either is ignored.
  */
 public final class UpdateChecker {
     public static final String MOD_NAME = "Climora";
-    private static final String SLUG = "climora";
-    private static final String API = "https://api.modrinth.com/v2/project/" + SLUG + "/version";
+    private static final String CURSEFORGE_PROJECT = "https://www.curseforge.com/minecraft/mc-mods/climora";
+    private static final String API = "https://api.cfwidget.com/1705068";
     private static final Pattern NUMBERS = Pattern.compile("\\d+(?:\\.\\d+)*");
     private static final Pattern CLEAN = Pattern.compile("\\d+(?:\\.\\d+)*(?:-(?:alpha|beta|rc|pre)[.\\w]*)?", Pattern.CASE_INSENSITIVE);
 
@@ -43,15 +44,18 @@ public final class UpdateChecker {
     private UpdateChecker() {
     }
 
-    /** Stability of a file, as the sites report it. */
+    /** Stability of a file, as the site reports it. */
     public enum Type {
         RELEASE, BETA, ALPHA;
 
+        /** The type CurseForge gives a file, or {@code null} for one it does not name. */
         static Type of(String text) {
-            if ("beta".equalsIgnoreCase(text)) {
-                return BETA;
-            }
-            return "alpha".equalsIgnoreCase(text) ? ALPHA : RELEASE;
+            return switch (text == null ? "" : text.toLowerCase(Locale.ROOT)) {
+                case "release" -> RELEASE;
+                case "beta" -> BETA;
+                case "alpha" -> ALPHA;
+                default -> null;
+            };
         }
 
         /** Suffix of the translation key: empty for a release. */
@@ -87,11 +91,10 @@ public final class UpdateChecker {
         }
         String minecraft = Platform.getMinecraftVersion();
         String loader = loader();
-        String query = "?loaders=" + encode("[\"" + loader + "\"]") + "&game_versions=" + encode("[\"" + minecraft + "\"]");
         HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5))
                 .followRedirects(HttpClient.Redirect.NORMAL).build();
-        fetch(client, API + query, current).thenAccept(body -> {
-            Update update = choose(modrinthFiles(body, SLUG), current, minecraft);
+        fetch(client, API, current).thenAccept(body -> {
+            Update update = choose(curseForgeFiles(body, minecraft, loader), current, minecraft);
             if (update != null) {
                 found = update;
                 Climora.LOGGER.info("{} {} ({}) is available (installed: {}): {}", MOD_NAME, update.latest(),
@@ -100,11 +103,11 @@ public final class UpdateChecker {
         });
     }
 
-    /** The response body, or an empty string when Modrinth cannot be reached or does not know the mod. */
+    /** The response body, or an empty string when the service cannot be reached or does not know the mod. */
     private static CompletableFuture<String> fetch(HttpClient client, String url, String current) {
         HttpRequest request = HttpRequest.newBuilder(URI.create(url))
                 .timeout(Duration.ofSeconds(10))
-                .header("User-Agent", "krona04/" + SLUG + "/" + current + " (update check)")
+                .header("User-Agent", "Climora/" + current + " (update check)")
                 .header("Accept", "application/json")
                 .GET().build();
         return client.sendAsync(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8))
@@ -119,22 +122,42 @@ public final class UpdateChecker {
         return Platform.isFabric() ? "fabric" : "neoforge";
     }
 
-    private static String encode(String value) {
-        return URLEncoder.encode(value, StandardCharsets.UTF_8);
-    }
-
-    /** Files of a Modrinth version list (already filtered by the site to our loader and Minecraft version). */
-    static List<Candidate> modrinthFiles(String body, String slug) {
+    /** Files of the project built for this Minecraft version and loader; CurseForge tags both in {@code versions}. */
+    static List<Candidate> curseForgeFiles(String body, String minecraft, String loader) {
         List<Candidate> result = new ArrayList<>();
-        for (JsonObject version : objects(body)) {
-            String number = string(version, "version_number");
-            String id = string(version, "id");
-            if (number != null) {
-                result.add(new Candidate(number, Type.of(string(version, "version_type")),
-                        "https://modrinth.com/mod/" + slug + (id != null ? "/version/" + id : "")));
+        JsonElement root = parse(body);
+        if (!root.isJsonObject()) {
+            return result;
+        }
+        JsonElement files = root.getAsJsonObject().get("files");
+        for (JsonObject file : objects(files)) {
+            JsonElement versions = file.get("versions");
+            if (!contains(versions, minecraft) || !contains(versions, loader)) {
+                continue;
+            }
+            Type type = Type.of(string(file, "type"));
+            String id = string(file, "id");
+            String number = string(file, "name");
+            if (numbers(number, minecraft) == null) {
+                number = string(file, "display");
+            }
+            if (type != null && id != null && id.matches("[0-9]+") && number != null) {
+                result.add(new Candidate(number, type, CURSEFORGE_PROJECT + "/files/" + id));
             }
         }
         return result;
+    }
+
+    private static boolean contains(JsonElement versions, String expected) {
+        if (versions == null || !versions.isJsonArray()) {
+            return false;
+        }
+        for (JsonElement version : versions.getAsJsonArray()) {
+            if (version.isJsonPrimitive() && expected.equalsIgnoreCase(version.getAsString())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** The newest candidate, if it is newer than {@code current}.*/
@@ -164,26 +187,29 @@ public final class UpdateChecker {
 
     /** What to show as the new version: the numbers with a pre-release tag, without file-name decoration. */
     private static String shown(String number, String minecraft) {
-        Matcher matcher = CLEAN.matcher(number.replace(minecraft, " "));
+        Matcher matcher = CLEAN.matcher(number.replace(minecraft, " ").replaceFirst("(?i)\\.jar$", ""));
         return matcher.find() ? matcher.group() : number;
     }
 
-    /** Objects of the JSON array in the response. */
-    private static List<JsonObject> objects(String body) {
+    /** Objects of a JSON array; nothing for anything else. */
+    private static List<JsonObject> objects(JsonElement root) {
         List<JsonObject> result = new ArrayList<>();
-        try {
-            JsonElement root = JsonParser.parseString(body);
-            if (root.isJsonArray()) {
-                for (JsonElement element : root.getAsJsonArray()) {
-                    if (element.isJsonObject()) {
-                        result.add(element.getAsJsonObject());
-                    }
+        if (root != null && root.isJsonArray()) {
+            for (JsonElement element : root.getAsJsonArray()) {
+                if (element.isJsonObject()) {
+                    result.add(element.getAsJsonObject());
                 }
             }
-        } catch (RuntimeException e) {
-            // not JSON: no files
         }
         return result;
+    }
+
+    private static JsonElement parse(String body) {
+        try {
+            return JsonParser.parseString(body);
+        } catch (RuntimeException e) {
+            return JsonNull.INSTANCE;
+        }
     }
 
     private static String string(JsonObject object, String key) {

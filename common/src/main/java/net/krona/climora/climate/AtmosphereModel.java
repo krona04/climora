@@ -201,6 +201,11 @@ public final class AtmosphereModel {
         return Math.min(12.0F, (float) Math.pow(Math.max(speed, 0.0F) / 0.836, 2.0 / 3.0));
     }
 
+    /** Beaufort force for a wind speed in m/s: the whole number of the scale, 0 (calm) to 12 (hurricane). */
+    public static int beaufortForce(float speed) {
+        return Math.round(beaufort(speed));
+    }
+
     public static PrecipitationType precipitationType(float temperature) {
         if (temperature <= SNOW_TEMPERATURE) {
             return PrecipitationType.SNOW;

@@ -33,4 +33,9 @@ public interface WeatherView {
 
     /** Wind near the ground, m/s, Z component. */
     float windZ(double x, double z);
+
+    /** Terrain height of the cells around a position, blocks, or NaN if unknown. */
+    default float elevation(double x, double z) {
+        return Float.NaN;
+    }
 }

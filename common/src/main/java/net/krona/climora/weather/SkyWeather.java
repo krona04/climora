@@ -8,4 +8,9 @@ public interface SkyWeather {
     float rainLevel(float partialTick);
 
     float thunderLevel(float partialTick);
+
+    /** Whether the server lets the wind move arrows, boats and elytra ({@code windForces}). */
+    default boolean windForces() {
+        return true;
+    }
 }

@@ -4,6 +4,8 @@
   "block.climora.glaze": "雨氷",
   "block.climora.puddle": "水たまり",
 
+  "subtitles.climora.ambient.wind": "風が吹く",
+  "subtitles.climora.ambient.wind.gust": "風がうなる",
   "subtitles.climora.weather.hail": "ひょうが打ちつける",
   "death.attack.climora.hail": "%1$s はひょうに打たれて死んだ",
   "death.attack.climora.hail.player": "%1$s は %2$s と戦闘中にひょうに打たれて死んだ",
@@ -23,6 +25,21 @@
   "climora.weather_mode.storm": "雷雨",
   "climora.weather_mode.freezing_rain": "着氷性の雨",
   "climora.weather_mode.hail": "ひょう",
+  "climora.weather_mode.wind": "強風",
+
+  "climora.beaufort.0": "静穏",
+  "climora.beaufort.1": "至軽風",
+  "climora.beaufort.2": "軽風",
+  "climora.beaufort.3": "軟風",
+  "climora.beaufort.4": "和風",
+  "climora.beaufort.5": "疾風",
+  "climora.beaufort.6": "雄風",
+  "climora.beaufort.7": "強風",
+  "climora.beaufort.8": "疾強風",
+  "climora.beaufort.9": "大強風",
+  "climora.beaufort.10": "全強風",
+  "climora.beaufort.11": "暴風",
+  "climora.beaufort.12": "颶風",
 
   "climora.compass.n": "北から",
   "climora.compass.ne": "北東から",
@@ -38,7 +55,7 @@
   "commands.climora.off": "オフ",
   "commands.climora.no_simulation": "このディメンションでは気候シミュレーションが行われていません。",
   "commands.climora.no_cells": "%s %s %s の近くにはまだ気象セルがありません。セルはプレイヤーの周囲に作られます。",
-  "commands.climora.wind": "風 %s m/s %s(風力 %s)",
+  "commands.climora.wind": "風 %s m/s %s(風力 %s、%s)",
 
   "commands.climora.weather.set": "周囲 %2$s×%3$s ブロックの天気を %4$s 秒間「%1$s」にしました。終了するには /climora weather auto を使います。",
   "commands.climora.weather.auto": "ここにある天気の強制設定を %s 件解除しました。再びシミュレーションが天気を決めます。",
@@ -93,5 +110,5 @@
   "climora.update.available.alpha": "%1$s %2$s(アルファ)が利用可能です(現在: %3$s)。クリックしてダウンロードページを開きます。",
   "climora.support.message": "❤ %1$s を気に入っていただけましたか？%2$s で開発を支援し、最新情報をチェックしてください",
   "climora.support.hover": "ko-fi.com/krona04 を開く",
-  "climora.welcome": "❤ %1$s へようこそ！天気は局地的になりました。雨も雪も雷雨も風に乗って移動します。地平線の雲に注目してください。ニュースと支援: %2$s"
+  "climora.welcome": "❤ %1$s へようこそ！天気は局地的になりました。雨も雪も雷雨も風に乗って移動します——地平線の雲に注目してください。ニュースと支援: %2$s"
 }

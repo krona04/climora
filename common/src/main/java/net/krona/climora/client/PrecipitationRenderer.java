@@ -169,7 +169,8 @@ public final class PrecipitationRenderer {
         }
         int radius = Minecraft.useFancyGraphics() ? 10 : 5;
         boolean near = anyPrecipitationNear(weather, cameraX, cameraZ, radius);
-        boolean distant = ClimoraConfig.client().distantRain;
+        // A shader pack that reads our weather draws the shafts of rain under its own clouds.
+        boolean distant = ClimoraConfig.client().distantRain && !ShaderBridge.inUse();
         if (!near && !distant) {
             return;
         }

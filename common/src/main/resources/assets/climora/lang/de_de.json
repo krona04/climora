@@ -4,6 +4,8 @@
   "block.climora.glaze": "Glatteis",
   "block.climora.puddle": "Pfütze",
 
+  "subtitles.climora.ambient.wind": "Wind weht",
+  "subtitles.climora.ambient.wind.gust": "Wind heult",
   "subtitles.climora.weather.hail": "Hagel prasselt",
   "death.attack.climora.hail": "%1$s wurde vom Hagel erschlagen",
   "death.attack.climora.hail.player": "%1$s wurde im Kampf mit %2$s vom Hagel erschlagen",
@@ -23,6 +25,21 @@
   "climora.weather_mode.storm": "Gewitter",
   "climora.weather_mode.freezing_rain": "gefrierender Regen",
   "climora.weather_mode.hail": "Hagel",
+  "climora.weather_mode.wind": "windig",
+
+  "climora.beaufort.0": "Windstille",
+  "climora.beaufort.1": "leiser Zug",
+  "climora.beaufort.2": "leichte Brise",
+  "climora.beaufort.3": "schwache Brise",
+  "climora.beaufort.4": "mäßige Brise",
+  "climora.beaufort.5": "frische Brise",
+  "climora.beaufort.6": "starker Wind",
+  "climora.beaufort.7": "steifer Wind",
+  "climora.beaufort.8": "stürmischer Wind",
+  "climora.beaufort.9": "Sturm",
+  "climora.beaufort.10": "schwerer Sturm",
+  "climora.beaufort.11": "orkanartiger Sturm",
+  "climora.beaufort.12": "Orkan",
 
   "climora.compass.n": "aus Norden",
   "climora.compass.ne": "aus Nordosten",
@@ -38,7 +55,7 @@
   "commands.climora.off": "aus",
   "commands.climora.no_simulation": "In dieser Dimension gibt es keine Klimasimulation.",
   "commands.climora.no_cells": "Bei %s %s %s gibt es noch keine Wetterzellen. Sie entstehen rund um Spieler.",
-  "commands.climora.wind": "Wind %s m/s %s (Beaufort %s)",
+  "commands.climora.wind": "Wind %s m/s %s (Beaufort %s, %s)",
 
   "commands.climora.weather.set": "Wetter „%s“ auf %s×%s Blöcken um dich für %s s. Zurück zur Simulation: /climora weather auto.",
   "commands.climora.weather.auto": "%s erzwungene(s) Wetter hier entfernt. Die Simulation übernimmt wieder.",
@@ -76,7 +93,7 @@
   "commands.climora.forecast.precipitation.possible": "%s möglich",
   "commands.climora.forecast.precipitation.likely": "%s wahrscheinlich",
   "commands.climora.forecast.thunderstorms": "Gewitter",
-  "commands.climora.forecast.note": "Der Luftdruck folgt den Wettersystemen genau. Niederschlag ist eine Schätzung aus der Luft auf der Luvseite.",
+  "commands.climora.forecast.note": "Der Luftdruck folgt den Wettersystemen genau; Niederschlag ist eine Schätzung aus der Luft auf der Luvseite.",
 
   "commands.climora.stats.header": "Klima von %s (Datenversion %s, lokales Wetter %s, Wettertempo ×%s)",
   "commands.climora.stats.cells": "Zellen: %s gespeichert, %s aktiv, %s ausstehend, %s zur Neuberechnung, Lasttest-Radius +%s",
@@ -93,5 +110,5 @@
   "climora.update.available.alpha": "%1$s %2$s (alpha) ist verfügbar (installiert: %3$s). Klicke, um die Download-Seite zu öffnen.",
   "climora.support.message": "❤ Gefällt dir %1$s? Unterstütze die Entwicklung und verfolge die Neuigkeiten auf %2$s",
   "climora.support.hover": "ko-fi.com/krona04 öffnen",
-  "climora.welcome": "❤ Willkommen bei %1$s! Das Wetter ist jetzt örtlich: Regen, Schnee und Gewitter ziehen mit dem Wind, also achte auf die Wolken am Horizont. Neuigkeiten und Unterstützung: %2$s"
+  "climora.welcome": "❤ Willkommen bei %1$s! Das Wetter ist jetzt örtlich: Regen, Schnee und Gewitter ziehen mit dem Wind – achte auf die Wolken am Horizont. Neuigkeiten und Unterstützung: %2$s"
 }

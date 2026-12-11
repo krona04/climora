@@ -68,3 +68,52 @@ subprojects {
         }
     }
 }
+
+// The shader pack that goes with the mod: build/libs/ClimoraShaders-<version>.zip
+tasks.register('shaderpackZip', Zip) {
+    group = 'build'
+    description = 'Packs the Climora shader pack.'
+    from 'shaderpack'
+    archiveFileName = "ClimoraShaders-${project.version}.zip"
+    destinationDirectory = layout.buildDirectory.dir('libs')
+}
+// The same pack with ray tracing off in every profile, for slower graphics cards. It can still be turned on in the menu.
+tasks.register('shaderpackLiteZip', Zip) {
+    group = 'build'
+    description = 'Packs Climora Shaders Lite.'
+    from('shaderpack') {
+        filesMatching(['shaders/lib/settings.glsl', 'shaders/shaders.properties']) {
+            filter { String line -> line.replace('#define RAY_TRACING 1 ', '#define RAY_TRACING 0 ').replaceAll(/RAY_TRACING=[12]/, 'RAY_TRACING=0') }
+        }
+    }
+    archiveFileName = "ClimoraShaders-Lite-${project.version}.zip"
+    destinationDirectory = layout.buildDirectory.dir('libs')
+}
+tasks.named('shaderpackZip') { finalizedBy 'shaderpackLiteZip' }
+
+// Development runs with Iris: -PclimoraRenderer=iris -PclimoraShaders turns our shader pack on, without it shaders are off.
+subprojects { sub ->
+    if (sub.name in ['fabric', 'neoforge'] && project.findProperty('climoraRenderer') == 'iris') {
+        def useShaders = project.hasProperty('climoraShaders')
+        // -PclimoraShaders=name.zip takes another pack from run/shaderpacks.
+        def packName = project.findProperty('climoraShaders') ?: 'ClimoraShaders'
+        sub.tasks.register('syncShaderPack', Sync) {
+            from rootProject.file('shaderpack')
+            into sub.file('run/shaderpacks/ClimoraShaders')
+            // Also when the pack itself has not changed: the settings may have.
+            outputs.upToDateWhen { false }
+            doLast {
+                def options = sub.file('run/config/iris.properties')
+                def lines = options.exists() ? options.readLines().findAll { !it.startsWith('shaderPack=') && !it.startsWith('enableShaders=') } : []
+                options.parentFile.mkdirs()
+                options.text = (lines + ["enableShaders=" + useShaders, "shaderPack=" + (useShaders ? packName : "")]).join(System.lineSeparator()) + System.lineSeparator()
+            }
+        }
+        sub.afterEvaluate { sub.tasks.named('runClient') { dependsOn 'syncShaderPack' } }
+    }
+}
+
+// ./gradlew build also makes the shader pack.
+subprojects { sub ->
+    sub.tasks.matching { it.name == 'build' }.configureEach { dependsOn rootProject.tasks.named('shaderpackZip') }
+}

@@ -126,6 +126,10 @@ public final class ClimoraConfig {
         public boolean freezingRain = true;
         /** Puddles form in hollows of natural ground in heavy rain and dry out afterwards. */
         public boolean puddles = true;
+        /** The wind carries arrows and thrown things, drifts boats and pushes elytra flights (0.3). */
+        public boolean windForces = true;
+        /** Fire spreads downwind, and in strong wind embers set fire to things a few blocks away (0.3). */
+        public boolean windFire = true;
 
         void validate() {
             _about = ABOUT;
@@ -160,7 +164,11 @@ public final class ClimoraConfig {
          * When false, they sound as in vanilla, which that mod leaves alone.
          */
         public boolean weatherSoundPhysics = true;
-        /** Look on Modrinth once per launch for a newer release of the mod and say so in chat. */
+        /** The sound of the wind, louder the stronger it blows, with gusts; quieter indoors (0.3). */
+        public boolean windSounds = true;
+        /** Leaves torn off the trees fly with the wind; how many follows its strength (0.3). */
+        public boolean windLeaves = true;
+        /** Look on CurseForge once per launch for a newer release of the mod and say so in chat. */
         public boolean checkForUpdates = true;
         /** On joining a world or a server: a welcome the first time, then a line about supporting the mod on Ko-fi. */
         public boolean showSupportMessage = true;

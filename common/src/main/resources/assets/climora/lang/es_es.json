@@ -4,6 +4,8 @@
   "block.climora.glaze": "Hielo de lluvia helada",
   "block.climora.puddle": "Charco",
 
+  "subtitles.climora.ambient.wind": "Sopla el viento",
+  "subtitles.climora.ambient.wind.gust": "Aúlla el viento",
   "subtitles.climora.weather.hail": "Repiquetea el granizo",
   "death.attack.climora.hail": "%1$s murió bajo el granizo",
   "death.attack.climora.hail.player": "%1$s murió bajo el granizo mientras luchaba contra %2$s",
@@ -23,6 +25,21 @@
   "climora.weather_mode.storm": "tormenta",
   "climora.weather_mode.freezing_rain": "lluvia helada",
   "climora.weather_mode.hail": "granizo",
+  "climora.weather_mode.wind": "ventoso",
+
+  "climora.beaufort.0": "calma",
+  "climora.beaufort.1": "ventolina",
+  "climora.beaufort.2": "brisa muy débil",
+  "climora.beaufort.3": "brisa débil",
+  "climora.beaufort.4": "brisa moderada",
+  "climora.beaufort.5": "brisa fresca",
+  "climora.beaufort.6": "brisa fuerte",
+  "climora.beaufort.7": "viento fuerte",
+  "climora.beaufort.8": "temporal",
+  "climora.beaufort.9": "temporal fuerte",
+  "climora.beaufort.10": "temporal duro",
+  "climora.beaufort.11": "borrasca",
+  "climora.beaufort.12": "huracán",
 
   "climora.compass.n": "del norte",
   "climora.compass.ne": "del noreste",
@@ -38,7 +55,7 @@
   "commands.climora.off": "desactivado",
   "commands.climora.no_simulation": "No hay simulación del clima en esta dimensión.",
   "commands.climora.no_cells": "Aún no hay celdas meteorológicas cerca de %s %s %s. Se crean alrededor de los jugadores.",
-  "commands.climora.wind": "viento %s m/s %s (Beaufort %s)",
+  "commands.climora.wind": "viento %s m/s %s (Beaufort %s, %s)",
 
   "commands.climora.weather.set": "Tiempo «%s» en %s×%s bloques a tu alrededor durante %s s. Para volver a la simulación: /climora weather auto.",
   "commands.climora.weather.auto": "Se quitaron %s tiempo(s) forzado(s) aquí. La simulación vuelve a mandar.",
@@ -76,7 +93,7 @@
   "commands.climora.forecast.precipitation.possible": "posible %s",
   "commands.climora.forecast.precipitation.likely": "probable %s",
   "commands.climora.forecast.thunderstorms": "tormentas",
-  "commands.climora.forecast.note": "La presión sigue exactamente a los sistemas meteorológicos. La precipitación es una estimación según el aire de barlovento.",
+  "commands.climora.forecast.note": "La presión sigue exactamente a los sistemas meteorológicos; la precipitación es una estimación según el aire de barlovento.",
 
   "commands.climora.stats.header": "Clima de %s (datos versión %s, tiempo local %s, velocidad del tiempo ×%s)",
   "commands.climora.stats.cells": "Celdas: %s guardadas, %s activas, %s pendientes, %s por reconstruir, radio de prueba +%s",
@@ -93,5 +110,5 @@
   "climora.update.available.alpha": "Hay una versión alpha de %1$s: %2$s (tienes la %3$s). Haz clic para abrir la página de descarga.",
   "climora.support.message": "❤ ¿Te gusta %1$s? Apoya el desarrollo y sigue las novedades en %2$s",
   "climora.support.hover": "Abrir ko-fi.com/krona04",
-  "climora.welcome": "❤ ¡Bienvenido a %1$s! El tiempo ahora es local: la lluvia, la nieve y las tormentas avanzan con el viento, así que vigila las nubes en el horizonte. Novedades y apoyo: %2$s"
+  "climora.welcome": "❤ ¡Bienvenido a %1$s! El tiempo ahora es local: la lluvia, la nieve y las tormentas avanzan con el viento; vigila las nubes en el horizonte. Novedades y apoyo: %2$s"
 }

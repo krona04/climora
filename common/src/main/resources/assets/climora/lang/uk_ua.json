@@ -4,6 +4,8 @@
   "block.climora.glaze": "Ожеледь",
   "block.climora.puddle": "Калюжа",
 
+  "subtitles.climora.ambient.wind": "Дме вітер",
+  "subtitles.climora.ambient.wind.gust": "Виє вітер",
   "subtitles.climora.weather.hail": "Стукає град",
   "death.attack.climora.hail": "%1$s загинув під градом",
   "death.attack.climora.hail.player": "%1$s загинув під градом у бою з %2$s",
@@ -23,6 +25,21 @@
   "climora.weather_mode.storm": "гроза",
   "climora.weather_mode.freezing_rain": "крижаний дощ",
   "climora.weather_mode.hail": "град",
+  "climora.weather_mode.wind": "вітряно",
+
+  "climora.beaufort.0": "штиль",
+  "climora.beaufort.1": "тихий",
+  "climora.beaufort.2": "легкий",
+  "climora.beaufort.3": "слабкий",
+  "climora.beaufort.4": "помірний",
+  "climora.beaufort.5": "свіжий",
+  "climora.beaufort.6": "сильний",
+  "climora.beaufort.7": "міцний",
+  "climora.beaufort.8": "дуже міцний",
+  "climora.beaufort.9": "шторм",
+  "climora.beaufort.10": "сильний шторм",
+  "climora.beaufort.11": "жорстокий шторм",
+  "climora.beaufort.12": "ураган",
 
   "climora.compass.n": "північний",
   "climora.compass.ne": "північно-східний",
@@ -38,7 +55,7 @@
   "commands.climora.off": "вимк.",
   "commands.climora.no_simulation": "У цьому вимірі немає симуляції клімату.",
   "commands.climora.no_cells": "Біля %s %s %s ще немає погодних клітинок. Вони створюються навколо гравців.",
-  "commands.climora.wind": "вітер %s м/с, %s (Бофорт %s)",
+  "commands.climora.wind": "вітер %s м/с, %s (Бофорт %s, %s)",
 
   "commands.climora.weather.set": "Погода «%s» на %s×%s блоків навколо вас на %s с. Повернути симуляцію: /climora weather auto.",
   "commands.climora.weather.auto": "Знято примусових погод тут: %s. Далі погоду веде симуляція.",
@@ -76,7 +93,7 @@
   "commands.climora.forecast.precipitation.possible": "можливий %s",
   "commands.climora.forecast.precipitation.likely": "ймовірний %s",
   "commands.climora.forecast.thunderstorms": "грози",
-  "commands.climora.forecast.note": "Тиск іде за погодними системами точно. Опади оцінюються за повітрям з навітряного боку.",
+  "commands.climora.forecast.note": "Тиск іде за погодними системами точно; опади — оцінка за повітрям з навітряного боку.",
 
   "commands.climora.stats.header": "Клімат %s (дані версії %s, локальна погода %s, швидкість погоди ×%s)",
   "commands.climora.stats.cells": "Клітинки: %s збережено, %s активні, %s чекають створення, %s чекають перебудови, стрес-радіус +%s",
@@ -93,5 +110,5 @@
   "climora.update.available.alpha": "Вийшла альфа-версія %1$s %2$s (у вас %3$s). Натисніть, щоб відкрити сторінку завантаження.",
   "climora.support.message": "❤ Подобається %1$s? Підтримайте розробку та стежте за новинами на %2$s",
   "climora.support.hover": "Відкрити ko-fi.com/krona04",
-  "climora.welcome": "❤ Ласкаво просимо до %1$s! Погода тепер місцева: дощ, сніг і грози йдуть із вітром, тож стежте за хмарами на обрії. Новини та підтримка: %2$s"
+  "climora.welcome": "❤ Ласкаво просимо до %1$s! Погода тепер місцева: дощ, сніг і грози йдуть із вітром — стежте за хмарами на обрії. Новини та підтримка — на %2$s"
 }

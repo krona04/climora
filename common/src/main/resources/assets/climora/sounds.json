@@ -133,5 +133,35 @@
       "minecraft:ambient/weather/rain7",
       "minecraft:ambient/weather/rain8"
     ]
+  },
+  "ambient.wind": {
+    "subtitle": "subtitles.climora.ambient.wind",
+    "sounds": [
+      {
+        "name": "minecraft:item/elytra/elytra_loop",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.wind.gust": {
+    "subtitle": "subtitles.climora.ambient.wind.gust",
+    "sounds": [
+      {
+        "name": "minecraft:ambient/nether/soulsand_valley/wind1",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:ambient/nether/soulsand_valley/wind2",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:ambient/nether/soulsand_valley/wind3",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:ambient/nether/soulsand_valley/wind4",
+        "volume": 0.7
+      }
+    ]
   }
 }

@@ -72,6 +72,7 @@ public final class LocalWeatherSync {
                 simulation.synoptic().driftOffsetZ(weatherTime),
                 (float) simulation.driftPerGameTickX(),
                 (float) simulation.driftPerGameTickZ(),
+                ClimoraConfig.server().windForces,
                 cells);
     }
 }

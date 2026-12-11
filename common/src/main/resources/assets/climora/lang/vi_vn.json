@@ -4,6 +4,8 @@
   "block.climora.glaze": "Lớp băng",
   "block.climora.puddle": "Vũng nước",
 
+  "subtitles.climora.ambient.wind": "Gió thổi",
+  "subtitles.climora.ambient.wind.gust": "Gió rít",
   "subtitles.climora.weather.hail": "Mưa đá lộp độp",
   "death.attack.climora.hail": "%1$s bị mưa đá đánh chết",
   "death.attack.climora.hail.player": "%1$s bị mưa đá đánh chết khi đang chiến đấu với %2$s",
@@ -23,6 +25,21 @@
   "climora.weather_mode.storm": "dông",
   "climora.weather_mode.freezing_rain": "mưa băng",
   "climora.weather_mode.hail": "mưa đá",
+  "climora.weather_mode.wind": "gió mạnh",
+
+  "climora.beaufort.0": "lặng gió",
+  "climora.beaufort.1": "gió rất nhẹ",
+  "climora.beaufort.2": "gió nhẹ",
+  "climora.beaufort.3": "gió nhỏ",
+  "climora.beaufort.4": "gió vừa",
+  "climora.beaufort.5": "gió hơi mạnh",
+  "climora.beaufort.6": "gió mạnh",
+  "climora.beaufort.7": "gió rất mạnh",
+  "climora.beaufort.8": "gió bão",
+  "climora.beaufort.9": "bão",
+  "climora.beaufort.10": "bão mạnh",
+  "climora.beaufort.11": "bão rất mạnh",
+  "climora.beaufort.12": "siêu bão",
 
   "climora.compass.n": "từ hướng B",
   "climora.compass.ne": "từ hướng ĐB",
@@ -38,7 +55,7 @@
   "commands.climora.off": "tắt",
   "commands.climora.no_simulation": "Không có mô phỏng khí hậu trong chiều không gian này.",
   "commands.climora.no_cells": "Chưa có ô thời tiết nào gần %s %s %s. Các ô được tạo quanh người chơi.",
-  "commands.climora.wind": "gió %s m/s %s (Beaufort %s)",
+  "commands.climora.wind": "gió %s m/s %s (Beaufort %s, %s)",
 
   "commands.climora.weather.set": "Đã đặt thời tiết thành %s trong %s×%s khối quanh bạn trong %s giây. Dùng /climora weather auto để kết thúc.",
   "commands.climora.weather.auto": "Đã gỡ %s thiết lập thời tiết cưỡng bức ở đây. Mô phỏng tiếp quản trở lại.",
@@ -76,7 +93,7 @@
   "commands.climora.forecast.precipitation.possible": "có thể có %s",
   "commands.climora.forecast.precipitation.likely": "nhiều khả năng có %s",
   "commands.climora.forecast.thunderstorms": "dông",
-  "commands.climora.forecast.note": "Áp suất bám đúng theo các hệ thống thời tiết. Mưa được ước tính từ không khí ở phía đầu gió.",
+  "commands.climora.forecast.note": "Áp suất bám đúng theo các hệ thống thời tiết; mưa được ước tính từ không khí ở phía đầu gió.",
 
   "commands.climora.stats.header": "Khí hậu của %s (phiên bản dữ liệu %s, thời tiết cục bộ %s, tốc độ thời tiết ×%s)",
   "commands.climora.stats.cells": "Ô: %s đã lưu, %s đang hoạt động, %s đang chờ, %s chờ lấy mẫu lại, bán kính thử tải +%s",
@@ -93,5 +110,5 @@
   "climora.update.available.alpha": "Đã có %1$s %2$s (alpha) (bạn đang dùng %3$s). Nhấp để mở trang tải về.",
   "climora.support.message": "❤ Bạn thích %1$s? Hãy ủng hộ phát triển và theo dõi tin tức trên %2$s",
   "climora.support.hover": "Mở ko-fi.com/krona04",
-  "climora.welcome": "❤ Chào mừng đến với %1$s! Giờ đây thời tiết mang tính cục bộ: mưa, tuyết và dông trôi theo gió, nên hãy để ý những đám mây nơi chân trời. Tin tức và ủng hộ: %2$s"
+  "climora.welcome": "❤ Chào mừng đến với %1$s! Giờ đây thời tiết mang tính cục bộ: mưa, tuyết và dông trôi theo gió — hãy để ý những đám mây nơi chân trời. Tin tức và ủng hộ: %2$s"
 }

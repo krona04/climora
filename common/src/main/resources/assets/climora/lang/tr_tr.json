@@ -4,6 +4,8 @@
   "block.climora.glaze": "Buz Tabakası",
   "block.climora.puddle": "Su Birikintisi",
 
+  "subtitles.climora.ambient.wind": "Rüzgâr esiyor",
+  "subtitles.climora.ambient.wind.gust": "Rüzgâr uğulduyor",
   "subtitles.climora.weather.hail": "Dolu tıkırdıyor",
   "death.attack.climora.hail": "%1$s doluya tutularak öldü",
   "death.attack.climora.hail.player": "%1$s, %2$s ile savaşırken doluya tutularak öldü",
@@ -23,6 +25,21 @@
   "climora.weather_mode.storm": "gök gürültülü fırtına",
   "climora.weather_mode.freezing_rain": "donan yağmur",
   "climora.weather_mode.hail": "dolu",
+  "climora.weather_mode.wind": "rüzgârlı",
+
+  "climora.beaufort.0": "sakin",
+  "climora.beaufort.1": "esinti",
+  "climora.beaufort.2": "hafif rüzgâr",
+  "climora.beaufort.3": "tatlı rüzgâr",
+  "climora.beaufort.4": "mutedil rüzgâr",
+  "climora.beaufort.5": "sert rüzgâr",
+  "climora.beaufort.6": "kuvvetli rüzgâr",
+  "climora.beaufort.7": "fırtınamsı rüzgâr",
+  "climora.beaufort.8": "fırtına",
+  "climora.beaufort.9": "kuvvetli fırtına",
+  "climora.beaufort.10": "tam fırtına",
+  "climora.beaufort.11": "şiddetli fırtına",
+  "climora.beaufort.12": "kasırga",
 
   "climora.compass.n": "kuzeyden",
   "climora.compass.ne": "kuzeydoğudan",
@@ -38,7 +55,7 @@
   "commands.climora.off": "kapalı",
   "commands.climora.no_simulation": "Bu boyutta iklim simülasyonu yok.",
   "commands.climora.no_cells": "%s %s %s yakınında henüz hava hücresi yok. Hücreler oyuncuların çevresinde oluşturulur.",
-  "commands.climora.wind": "rüzgâr %s m/s %s (Beaufort %s)",
+  "commands.climora.wind": "rüzgâr %s m/s %s (Beaufort %s, %s)",
 
   "commands.climora.weather.set": "Çevrenizdeki %2$s×%3$s blokta hava %4$s sn boyunca %1$s olarak ayarlandı. Bitirmek için /climora weather auto kullanın.",
   "commands.climora.weather.auto": "Buradaki %s hava zorlaması kaldırıldı. Simülasyon yeniden devraldı.",
@@ -76,7 +93,7 @@
   "commands.climora.forecast.precipitation.possible": "%s olabilir",
   "commands.climora.forecast.precipitation.likely": "büyük olasılıkla %s",
   "commands.climora.forecast.thunderstorms": "gök gürültülü fırtınalar",
-  "commands.climora.forecast.note": "Basınç hava sistemlerini tam olarak izler. Yağmur, rüzgârın geldiği yöndeki havadan tahmin edilir.",
+  "commands.climora.forecast.note": "Basınç hava sistemlerini tam olarak izler; yağmur, rüzgârın geldiği yöndeki havadan tahmin edilir.",
 
   "commands.climora.stats.header": "%s iklimi (veri sürümü %s, yerel hava %s, hava hızı ×%s)",
   "commands.climora.stats.cells": "Hücreler: %s kayıtlı, %s etkin, %s bekleyen, %s yeniden örnekleme sırasında, yük yarıçapı +%s",
@@ -93,5 +110,5 @@
   "climora.update.available.alpha": "%1$s %2$s (alfa) çıktı (sizdeki %3$s). İndirme sayfasını açmak için tıklayın.",
   "climora.support.message": "❤ %1$s hoşunuza gitti mi? %2$s üzerinden geliştirmeyi destekleyin ve haberleri takip edin",
   "climora.support.hover": "ko-fi.com/krona04 sayfasını aç",
-  "climora.welcome": "❤ %1$s'ya hoş geldiniz! Hava artık yerel: yağmur, kar ve fırtınalar rüzgârla birlikte ilerler, bu yüzden ufuktaki bulutları izleyin. Haberler ve destek: %2$s"
+  "climora.welcome": "❤ %1$s'ya hoş geldiniz! Hava artık yerel: yağmur, kar ve fırtınalar rüzgârla birlikte ilerler — ufuktaki bulutları izleyin. Haberler ve destek: %2$s"
 }

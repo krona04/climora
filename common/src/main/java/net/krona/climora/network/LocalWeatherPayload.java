@@ -21,6 +21,7 @@ import net.minecraft.resources.ResourceLocation;
  * @param cloudOffsetZ  see {@code cloudOffsetX}
  * @param driftX        current drift velocity of the weather systems, blocks per game tick (includes weatherSpeed)
  * @param driftZ        see {@code driftX}
+ * @param windForces    whether the wind moves arrows, boats and elytra (server option {@code windForces})
  */
 public record LocalWeatherPayload(
         long gameTime,
@@ -31,6 +32,7 @@ public record LocalWeatherPayload(
         double cloudOffsetZ,
         float driftX,
         float driftZ,
+        boolean windForces,
         Cell[] cells
 ) implements CustomPacketPayload {
     public static final Type<LocalWeatherPayload> TYPE =
@@ -61,7 +63,7 @@ public record LocalWeatherPayload(
     private static final short UNKNOWN_TEMPERATURE = Short.MIN_VALUE;
 
     public static LocalWeatherPayload inactive() {
-        return new LocalWeatherPayload(0L, 0, 0, 0, 0.0, 0.0, 0.0F, 0.0F, new Cell[0]);
+        return new LocalWeatherPayload(0L, 0, 0, 0, 0.0, 0.0, 0.0F, 0.0F, false, new Cell[0]);
     }
 
     public boolean isActive() {
@@ -77,6 +79,7 @@ public record LocalWeatherPayload(
         buf.writeDouble(payload.cloudOffsetZ);
         buf.writeFloat(payload.driftX);
         buf.writeFloat(payload.driftZ);
+        buf.writeBoolean(payload.windForces);
         for (Cell cell : payload.cells) {
             buf.writeBoolean(cell.present);
             if (!cell.present) {
@@ -112,6 +115,7 @@ public record LocalWeatherPayload(
         double cloudOffsetZ = buf.readDouble();
         float driftX = buf.readFloat();
         float driftZ = buf.readFloat();
+        boolean windForces = buf.readBoolean();
         Cell[] cells = new Cell[size * size];
         for (int i = 0; i < cells.length; i++) {
             if (!buf.readBoolean()) {
@@ -135,7 +139,7 @@ public record LocalWeatherPayload(
                     column == UNKNOWN_TEMPERATURE ? Float.NaN : column / 10.0F, hail, fog,
                     base == UNKNOWN_TEMPERATURE ? Float.NaN : base / 10.0F, amplitude == 255 ? Float.NaN : amplitude / 10.0F);
         }
-        return new LocalWeatherPayload(gameTime, originX, originZ, size, cloudOffsetX, cloudOffsetZ, driftX, driftZ, cells);
+        return new LocalWeatherPayload(gameTime, originX, originZ, size, cloudOffsetX, cloudOffsetZ, driftX, driftZ, windForces, cells);
     }
 
     private static int unit(float value) {

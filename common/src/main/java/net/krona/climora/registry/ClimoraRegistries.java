@@ -22,6 +22,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.levelgen.DensityFunction;
@@ -34,6 +36,7 @@ public final class ClimoraRegistries {
     private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES =
             DeferredRegister.create(Climora.MOD_ID, Registries.BLOCK_ENTITY_TYPE);
     private static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(Climora.MOD_ID, Registries.SOUND_EVENT);
+    private static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister.create(Climora.MOD_ID, Registries.PARTICLE_TYPE);
     private static final DeferredRegister<MapCodec<? extends DensityFunction>> DENSITY_FUNCTION_TYPES =
             DeferredRegister.create(Climora.MOD_ID, Registries.DENSITY_FUNCTION_TYPE);
     private static final DeferredRegister<MapCodec<? extends BiomeSource>> BIOME_SOURCES =
@@ -86,6 +89,16 @@ public final class ClimoraRegistries {
      * Rain and hail for Sound Physics Remastered to echo and muffle behind walls: the same sounds as vanilla rain
      * and {@link #HAIL_SOUND}, under names that mod processes (see {@code SoundPhysicsCompat}).
      */
+    /** The wind: a steady rush that follows its strength, and a howl in strong gusts (0.3). */
+    public static final RegistrySupplier<SoundEvent> WIND_SOUND = SOUND_EVENTS.register("ambient.wind",
+            () -> SoundEvent.createVariableRangeEvent(id("ambient.wind")));
+    public static final RegistrySupplier<SoundEvent> WIND_GUST_SOUND = SOUND_EVENTS.register("ambient.wind.gust",
+            () -> SoundEvent.createVariableRangeEvent(id("ambient.wind.gust")));
+
+    /** A leaf torn off a tree by the wind (0.3). Spawned by the client only. */
+    public static final RegistrySupplier<SimpleParticleType> LEAF = PARTICLE_TYPES.register("leaf", () -> new SimpleParticleType(false) {
+    });
+
     public static final RegistrySupplier<SoundEvent> SPATIAL_RAIN_SOUND = SOUND_EVENTS.register("weather.rain.spatial",
             () -> SoundEvent.createVariableRangeEvent(id("weather.rain.spatial")));
     public static final RegistrySupplier<SoundEvent> SPATIAL_HAIL_SOUND = SOUND_EVENTS.register("weather.hail.spatial",
@@ -109,6 +122,7 @@ public final class ClimoraRegistries {
         ITEMS.register();
         BLOCK_ENTITY_TYPES.register();
         SOUND_EVENTS.register();
+        PARTICLE_TYPES.register();
         DENSITY_FUNCTION_TYPES.register();
         BIOME_SOURCES.register();
         // append() adds the item at the end of the tab. modify() with an output callback crashes on

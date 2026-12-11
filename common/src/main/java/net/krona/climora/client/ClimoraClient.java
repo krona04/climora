@@ -14,7 +14,6 @@ import net.krona.climora.config.ClimoraConfig;
 import net.krona.climora.network.ClimateDebugPayload;
 import net.krona.climora.network.LocalWeatherPayload;
 import net.krona.climora.registry.ClimoraRegistries;
-import net.krona.climora.registry.ClimoraRegistries;
 import net.krona.climora.update.UpdateChecker;
 import net.krona.climora.update.UpdateNotifier;
 import net.minecraft.client.renderer.BiomeColors;
@@ -41,6 +40,9 @@ public final class ClimoraClient {
         ClientTickEvent.CLIENT_POST.register(minecraft -> {
             ClientWeather.INSTANCE.tick(minecraft);
             ClimateDebugOverlay.tick(minecraft);
+            WindSound.tick(minecraft);
+            WindLeaves.tick(minecraft);
+            ShaderBridge.tick(minecraft);
         });
         ClientGuiEvent.DEBUG_TEXT_LEFT.register(ClimateDebugOverlay::appendLines);
         ClientPlayerEvent.CLIENT_PLAYER_QUIT.register(player -> {

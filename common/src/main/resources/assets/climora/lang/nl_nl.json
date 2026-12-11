@@ -4,6 +4,8 @@
   "block.climora.glaze": "IJzel",
   "block.climora.puddle": "Plas",
 
+  "subtitles.climora.ambient.wind": "Wind waait",
+  "subtitles.climora.ambient.wind.gust": "Wind huilt",
   "subtitles.climora.weather.hail": "Hagel klettert",
   "death.attack.climora.hail": "%1$s kwam om in de hagel",
   "death.attack.climora.hail.player": "%1$s kwam om in de hagel tijdens een gevecht met %2$s",
@@ -23,6 +25,21 @@
   "climora.weather_mode.storm": "onweer",
   "climora.weather_mode.freezing_rain": "onderkoelde regen",
   "climora.weather_mode.hail": "hagel",
+  "climora.weather_mode.wind": "winderig",
+
+  "climora.beaufort.0": "windstil",
+  "climora.beaufort.1": "zwak",
+  "climora.beaufort.2": "zwak",
+  "climora.beaufort.3": "matig",
+  "climora.beaufort.4": "matig",
+  "climora.beaufort.5": "vrij krachtig",
+  "climora.beaufort.6": "krachtig",
+  "climora.beaufort.7": "hard",
+  "climora.beaufort.8": "stormachtig",
+  "climora.beaufort.9": "storm",
+  "climora.beaufort.10": "zware storm",
+  "climora.beaufort.11": "zeer zware storm",
+  "climora.beaufort.12": "orkaan",
 
   "climora.compass.n": "uit het N",
   "climora.compass.ne": "uit het NO",
@@ -38,7 +55,7 @@
   "commands.climora.off": "uit",
   "commands.climora.no_simulation": "Geen klimaatsimulatie in deze dimensie.",
   "commands.climora.no_cells": "Nog geen weercellen bij %s %s %s. Cellen worden rond spelers aangemaakt.",
-  "commands.climora.wind": "wind %s m/s %s (Beaufort %s)",
+  "commands.climora.wind": "wind %s m/s %s (Beaufort %s, %s)",
 
   "commands.climora.weather.set": "Weer ingesteld op %s in %s×%s blokken om je heen voor %s s. Gebruik /climora weather auto om het te beëindigen.",
   "commands.climora.weather.auto": "%s opgelegd(e) weer hier verwijderd. De simulatie neemt het weer over.",
@@ -76,7 +93,7 @@
   "commands.climora.forecast.precipitation.possible": "kans op %s",
   "commands.climora.forecast.precipitation.likely": "waarschijnlijk %s",
   "commands.climora.forecast.thunderstorms": "onweersbuien",
-  "commands.climora.forecast.note": "De luchtdruk volgt de weersystemen exact. Regen wordt geschat uit de lucht bovenwinds.",
+  "commands.climora.forecast.note": "De luchtdruk volgt de weersystemen exact; regen wordt geschat uit de lucht bovenwinds.",
 
   "commands.climora.stats.header": "Klimaat van %s (dataversie %s, lokaal weer %s, weersnelheid ×%s)",
   "commands.climora.stats.cells": "Cellen: %s opgeslagen, %s actief, %s wachtend, %s in de wachtrij voor herbemonstering, stressstraal +%s",
@@ -93,5 +110,5 @@
   "climora.update.available.alpha": "%1$s %2$s (alfa) is beschikbaar (jij hebt %3$s). Klik om de downloadpagina te openen.",
   "climora.support.message": "❤ Vind je %1$s leuk? Steun de ontwikkeling en volg het nieuws op %2$s",
   "climora.support.hover": "ko-fi.com/krona04 openen",
-  "climora.welcome": "❤ Welkom bij %1$s! Het weer is nu lokaal: regen, sneeuw en onweer drijven mee met de wind, dus let op de wolken aan de horizon. Nieuws en steun: %2$s"
+  "climora.welcome": "❤ Welkom bij %1$s! Het weer is nu lokaal: regen, sneeuw en onweer drijven mee met de wind — let op de wolken aan de horizon. Nieuws en steun: %2$s"
 }

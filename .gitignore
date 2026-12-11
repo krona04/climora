@@ -49,3 +49,6 @@ crash-reports/
 # --- Local overrides (may contain paths or tokens) ---
 local.properties
 gradle.properties.local
+
+# --- Helper scripts (not part of the mod) ---
+tools/

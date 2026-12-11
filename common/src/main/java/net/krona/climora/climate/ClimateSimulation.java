@@ -144,6 +144,12 @@ public final class ClimateSimulation implements WeatherView {
     }
 
     @Override
+    public float elevation(double x, double z) {
+        ClimateInterpolation.Sample sample = sample(x, z);
+        return sample != null ? sample.surfaceElevation() : Float.NaN;
+    }
+
+    @Override
     public float windX(double x, double z) {
         ClimateInterpolation.Sample sample = sample(x, z);
         return sample != null ? sample.windX() : 0.0F;
@@ -380,6 +386,18 @@ public final class ClimateSimulation implements WeatherView {
             windZ *= override.mode().windScale;
         }
         double windSpeed = Math.sqrt(windX * windX + windZ * windZ);
+        if (override != null && override.mode().minimumWind > 0.0F) {
+            // Blow along the drift of the weather systems: it turns slowly. The local wind near a pressure
+            // centre is weak and turns fast, and made into a gale it would spin round in a few minutes.
+            double steering = Math.sqrt(steeringX * steeringX + steeringZ * steeringZ);
+            double directionX = steering > 1.0E-6 ? steeringX : windX;
+            double directionZ = steering > 1.0E-6 ? steeringZ : windZ;
+            double length = Math.max(1.0E-6, Math.sqrt(directionX * directionX + directionZ * directionZ));
+            double speed = Math.max(windSpeed, override.mode().minimumWind);
+            windX = directionX / length * speed;
+            windZ = directionZ / length * speed;
+            windSpeed = speed;
+        }
         if (windSpeed > AtmosphereModel.MAX_WIND_SPEED) {
             windX *= AtmosphereModel.MAX_WIND_SPEED / windSpeed;
             windZ *= AtmosphereModel.MAX_WIND_SPEED / windSpeed;
