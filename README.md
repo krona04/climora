@@ -2,7 +2,7 @@
 
 **Weather that comes from somewhere.**
 
-<center><img src="https://i.imgur.com/oL3zGVu.gif" alt="Climora Banner" width="500px"></center>
+<center><img src="https://i.imgur.com/5Rs8xo8.png" alt="Climora Banner" width="800px"></center>
 
 **[Website](https://krona04.github.io/climora/)** · [Wiki](https://krona04.github.io/climora/wiki/) · [Climora Shaders](https://krona04.github.io/climora/shaders.html) · [Versions & Changelog](https://krona04.github.io/climora/versions.html)
 
